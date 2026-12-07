@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+// Entidad de una pista, asociada obligatoriamente a una sede.
 @Entity
 @Getter
 @Setter
@@ -28,13 +29,13 @@ public class Pista {
     private Boolean cubierta = false;
     private LocalDate fechaConstruccion;
 
-    // N:1 con Sede (aquí está la clave foránea sede_id)
+    // Esta entidad guarda la clave foránea que apunta a Sede.
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "sede_id", nullable = false)
     private Sede sede;
 
-    // 1:N con Partido
+    // Una pista puede utilizarse en varios partidos.
     @ToString.Exclude
     @OneToMany(mappedBy = "pista")
     private List<Partido> partidos = new ArrayList<>();

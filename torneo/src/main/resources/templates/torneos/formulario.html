@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title th:text="${torneo.id == null} ? 'Nuevo torneo' : 'Editar torneo'">Torneo</title>
+</head>
+<body>
+<div th:replace="~{fragments/menu :: menu}"></div>
+<main class="container mt-4" style="max-width: 760px">
+    <h1 th:text="${torneo.id == null} ? 'Nuevo torneo' : 'Editar torneo'"></h1>
+    <form th:object="${torneo}"
+          th:action="${torneo.id == null} ? @{/torneos/crear} : @{/torneos/modificar}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input id="nombre" class="form-control" type="text" th:field="*{nombre}" required maxlength="150">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="categoria">Categoría</label>
+            <select id="categoria" class="form-select" th:field="*{categoria}" required>
+                <option th:each="categoria : ${categorias}" th:value="${categoria}" th:text="${categoria}"></option>
+            </select>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3"><label class="form-label" for="temporada">Temporada</label>
+                <input id="temporada" class="form-control" type="number" th:field="*{temporada}"></div>
+            <div class="col-md-6 mb-3"><label class="form-label" for="puntosCampeon">Puntos del campeón</label>
+                <input id="puntosCampeon" class="form-control" type="number" th:field="*{puntosCampeon}"></div>
+            <div class="col-md-6 mb-3"><label class="form-label" for="fechaInicio">Fecha de inicio</label>
+                <input id="fechaInicio" class="form-control" type="date" th:field="*{fechaInicio}"></div>
+            <div class="col-md-6 mb-3"><label class="form-label" for="fechaFin">Fecha de fin</label>
+                <input id="fechaFin" class="form-control" type="date" th:field="*{fechaFin}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="premioTotal">Premio total (€)</label>
+            <input id="premioTotal" class="form-control" type="number" step="0.01" min="0" th:field="*{premioTotal}">
+        </div>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn btn-outline-secondary" th:href="@{/torneos}">Cancelar</a>
+    </form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+// Entidad que agrupa jugadores y se relaciona con partidos y entrenador.
 @Entity
 @Getter
 @Setter
@@ -54,11 +55,13 @@ public class Pareja {
     @OneToMany(mappedBy = "parejaGanadora")
     private List<Partido> partidosGanados = new ArrayList<>();
 
+    // Actualiza la relación en ambos objetos para mantenerla consistente en memoria.
     public void addJugador(Jugador jugador) {
         jugadores.add(jugador);
         jugador.getParejas().add(this);
     }
 
+    // Establece el entrenador en los dos lados de la relación 1:1.
     public void setEntrenador(Entrenador entrenador) {
         this.entrenador = entrenador;
         if (entrenador != null) {

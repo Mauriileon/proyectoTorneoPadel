@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+// Entidad con los datos del árbitro y los partidos que tiene asignados.
 @Entity
 @Getter
 @Setter
@@ -28,11 +29,12 @@ public class Arbitro {
     private LocalDate fechaNacimiento;
     private Integer aniosExperiencia;
 
-    // 1:N con Partido
+    // Un árbitro puede dirigir varios partidos; Partido contiene la clave foránea.
     @ToString.Exclude
     @OneToMany(mappedBy = "arbitro")
     private List<Partido> partidos = new ArrayList<>();
 
+    // Mantiene sincronizados los dos lados de la relación.
     public void addPartido(Partido partido) {
         partido.setArbitro(this);
         partidos.add(partido);

@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+// Entidad intermedia para la relación Torneo-Patrocinador, con fechas propias.
 @Entity
 @Table(name = "torneo_patrocinador")
 @Getter
@@ -18,7 +19,7 @@ public class TorneoPatrocinador {
     @EmbeddedId
     private TorneoPatrocinadorId id = new TorneoPatrocinadorId();
 
-    // @MapsId copia el id del torneo/patrocinador dentro de la clave compuesta
+    // @MapsId reutiliza en la clave compuesta el ID de la entidad relacionada.
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("torneoId")

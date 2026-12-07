@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Estadísticas</title>
+</head>
+<body>
+<div th:replace="~{fragments/menu :: menu}"></div>
+<main class="container mt-4">
+    <h1>Estadísticas de torneos</h1>
+    <div class="row g-3 my-2">
+        <div class="col-md-3"><div class="card"><div class="card-body">
+            <h2 class="h6">Total</h2><p class="display-6" th:text="${total}"></p>
+        </div></div></div>
+        <div class="col-md-3"><div class="card"><div class="card-body">
+            <h2 class="h6">Major</h2><p class="display-6" th:text="${major}"></p>
+        </div></div></div>
+        <div class="col-md-3"><div class="card"><div class="card-body">
+            <h2 class="h6">P1</h2><p class="display-6" th:text="${p1}"></p>
+        </div></div></div>
+        <div class="col-md-3"><div class="card"><div class="card-body">
+            <h2 class="h6">P2</h2><p class="display-6" th:text="${p2}"></p>
+        </div></div></div>
+    </div>
+    <section class="mt-4">
+        <h2 class="h4">Torneo con mayor premio</h2>
+        <p th:if="${mejorPremio == null}">Todavía no hay torneos registrados.</p>
+        <p th:if="${mejorPremio != null}">
+            <a th:href="@{/torneos/detalle/{id}(id=${mejorPremio.id})}" th:text="${mejorPremio.nombre}"></a>
+            — <span th:text="${mejorPremio.premioTotal}"></span> €
+        </p>
+    </section>
+    <section class="mt-4">
+        <h2 class="h4">Torneos ordenados por fecha de inicio</h2>
+        <ul class="list-group">
+            <li class="list-group-item" th:each="torneo : ${ultimos}">
+                <a th:href="@{/torneos/detalle/{id}(id=${torneo.id})}" th:text="${torneo.nombre}"></a>
+                <span class="text-muted" th:text="${torneo.fechaInicio}"></span>
+            </li>
+        </ul>
+    </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

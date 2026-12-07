@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+// Entidad del entrenador; la clave foránea única establece la relación 1:1 con Pareja.
 @Entity
 @Getter
 @Setter
@@ -26,7 +27,6 @@ public class Entrenador {
     private LocalDate fechaNacimiento;
     private Integer aniosExperiencia;
 
-    // 1:1 con Pareja. El unique = true es lo que hace la relación 1:1
     @ToString.Exclude
     @OneToOne
     @JoinColumn(name = "pareja_id", unique = true)

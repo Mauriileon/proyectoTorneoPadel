@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title th:text="${partido.id == null} ? 'Nuevo partido' : 'Editar partido'">Partido</title>
+</head>
+<body>
+<div th:replace="~{fragments/menu :: menu}"></div>
+<main class="container mt-4" style="max-width: 760px">
+    <div th:replace="~{fragments/mensajes :: mensajes}"></div>
+    <h1 th:text="${partido.id == null} ? 'Nuevo partido' : 'Editar partido'"></h1>
+    <p th:if="${parejas.empty}" class="alert alert-warning">
+        Primero crea al menos dos parejas desde <a th:href="@{/parejas}">Gestión de parejas</a>.
+    </p>
+    <form th:object="${partido}"
+          th:action="${partido.id == null} ? @{/partidos/crear} : @{/partidos/modificar}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label class="form-label" for="torneoId">Torneo</label>
+            <select id="torneoId" class="form-select" name="torneoId" required>
+                <option value="">Selecciona un torneo</option>
+                <option th:each="torneo : ${torneos}" th:value="${torneo.id}" th:text="${torneo.nombre}"
+                        th:selected="${torneo.id == torneoSeleccionado}"></option>
+            </select>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="pareja1Id">Primera pareja</label>
+                <select id="pareja1Id" class="form-select" name="pareja1Id" required>
+                    <option value="">Selecciona una pareja</option>
+                    <option th:each="pareja : ${parejas}" th:value="${pareja.id}" th:text="${pareja.nombre}"
+                            th:selected="${pareja.id == pareja1Seleccionada}"></option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="pareja2Id">Segunda pareja</label>
+                <select id="pareja2Id" class="form-select" name="pareja2Id" required>
+                    <option value="">Selecciona una pareja</option>
+                    <option th:each="pareja : ${parejas}" th:value="${pareja.id}" th:text="${pareja.nombre}"
+                            th:selected="${pareja.id == pareja2Seleccionada}"></option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="parejaGanadoraId">Pareja ganadora</label>
+                <select id="parejaGanadoraId" class="form-select" name="parejaGanadoraId">
+                    <option value="">Sin resultado</option>
+                    <option th:each="pareja : ${parejas}" th:value="${pareja.id}" th:text="${pareja.nombre}"
+                            th:selected="${pareja.id == ganadoraSeleccionada}"></option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="ronda">Ronda</label>
+                <select id="ronda" class="form-select" th:field="*{ronda}">
+                    <option value="">Selecciona una ronda</option>
+                    <option th:each="opcion : ${rondas}" th:value="${opcion}" th:text="${opcion}"></option>
+                </select>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="fechaHora">Fecha y hora</label>
+            <input id="fechaHora" class="form-control" type="datetime-local" th:field="*{fechaHora}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="resultado">Resultado</label>
+            <input id="resultado" class="form-control" type="text" th:field="*{resultado}">
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3"><label class="form-label" for="duracionMinutos">Duración (minutos)</label>
+                <input id="duracionMinutos" class="form-control" type="number" min="0" th:field="*{duracionMinutos}"></div>
+            <div class="col-md-6 mb-3"><label class="form-label" for="espectadores">Espectadores</label>
+                <input id="espectadores" class="form-control" type="number" min="0" th:field="*{espectadores}"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="pistaId">Pista (opcional)</label>
+                <select id="pistaId" class="form-select" name="pistaId">
+                    <option value="">Sin pista</option>
+                    <option th:each="pista : ${pistas}" th:value="${pista.id}" th:text="${pista.nombre}"
+                            th:selected="${pista.id == pistaSeleccionada}"></option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="arbitroId">Árbitro (opcional)</label>
+                <select id="arbitroId" class="form-select" name="arbitroId">
+                    <option value="">Sin árbitro</option>
+                    <option th:each="arbitro : ${arbitros}" th:value="${arbitro.id}"
+                            th:text="${arbitro.nombre + ' ' + arbitro.apellidos}"
+                            th:selected="${arbitro.id == arbitroSeleccionado}"></option>
+                </select>
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit" th:disabled="${parejas.size() < 2}">Guardar</button>
+        <a class="btn btn-outline-secondary" th:href="@{/partidos}">Cancelar</a>
+    </form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

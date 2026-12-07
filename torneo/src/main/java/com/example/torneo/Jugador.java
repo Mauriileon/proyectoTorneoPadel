@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+// Entidad con los datos de un jugador y las parejas en las que participa.
 @Entity
 @Getter
 @Setter
@@ -30,7 +31,7 @@ public class Jugador {
     private Integer alturaCm;
     private Integer posicionRanking;
 
-    // N:M con Pareja (el lado propietario es Pareja)
+    // Relación inversa: Pareja es quien define la tabla intermedia jugador-pareja.
     @ToString.Exclude
     @ManyToMany(mappedBy = "jugadores")
     private List<Pareja> parejas = new ArrayList<>();

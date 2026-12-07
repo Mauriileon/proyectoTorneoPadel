@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+// Entidad con los datos del patrocinador y sus patrocinios de torneos.
 @Entity
 @Getter
 @Setter
@@ -30,7 +31,7 @@ public class Patrocinador {
     @Column(precision = 12, scale = 2)
     private BigDecimal importeAnual;
 
-    // N:M con Torneo, a través de TorneoPatrocinador
+    // Relación inversa; TorneoPatrocinador conserva además las fechas del patrocinio.
     @ToString.Exclude
     @OneToMany(mappedBy = "patrocinador")
     private List<TorneoPatrocinador> patrocinios = new ArrayList<>();

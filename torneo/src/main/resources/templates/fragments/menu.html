@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="menu">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/torneos}">Torneo de Pádel</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <div class="navbar-nav">
+                    <a class="nav-link" th:href="@{/torneos}">Torneos</a>
+                    <a class="nav-link" th:href="@{/partidos}">Partidos</a>
+                    <a class="nav-link" th:href="@{/parejas}">Parejas</a>
+                    <a class="nav-link" th:href="@{/torneos/buscar}">Búsqueda avanzada</a>
+                    <a class="nav-link" th:href="@{/torneos/estadisticas}">Estadísticas</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+</body>
+</html>

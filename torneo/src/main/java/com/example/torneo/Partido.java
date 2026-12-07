@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+// Entidad central del encuentro: fecha, resultado y relaciones con sus participantes.
 @Entity
 @Getter
 @Setter
@@ -27,10 +28,10 @@ public class Partido {
     private Integer duracionMinutos;
     private Integer espectadores;
 
-    // N:1 con Torneo, Pista y Arbitro
+    // Cada partido puede pertenecer a un torneo y asignarse a una pista y un árbitro.
     @ToString.Exclude
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "torneo_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "torneo_id")
     private Torneo torneo;
 
     @ToString.Exclude
@@ -43,7 +44,7 @@ public class Partido {
     @JoinColumn(name = "arbitro_id")
     private Arbitro arbitro;
 
-    // N:1 con Pareja (tres veces: pareja1, pareja2 y ganadora)
+    // Se guardan las dos parejas participantes y, opcionalmente, la ganadora.
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "pareja1_id", nullable = false)

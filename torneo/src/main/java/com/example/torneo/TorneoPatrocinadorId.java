@@ -10,6 +10,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+// Clave primaria compuesta: un patrocinador se identifica junto con su torneo.
 @Embeddable
 @Getter
 @Setter

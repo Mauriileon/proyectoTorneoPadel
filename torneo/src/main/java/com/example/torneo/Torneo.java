@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+// Entidad principal: datos del torneo y relaciones con sedes, partidos y patrocinadores.
 @Entity
 @Getter
 @Setter
@@ -37,7 +38,7 @@ public class Torneo {
 
     private Integer puntosCampeon;
 
-    // N:M con Sede. Torneo es el lado propietario: define la tabla torneo_sede
+    // Torneo define la tabla intermedia para asociar varias sedes y torneos.
     @ToString.Exclude
     @ManyToMany
     @JoinTable(name = "torneo_sede",
@@ -45,22 +46,23 @@ public class Torneo {
             inverseJoinColumns = @JoinColumn(name = "sede_id"))
     private List<Sede> sedes = new ArrayList<>();
 
-    // 1:N con Partido
+    // Partido guarda la clave foránea que identifica a su torneo.
     @ToString.Exclude
     @OneToMany(mappedBy = "torneo")
     private List<Partido> partidos = new ArrayList<>();
 
-    // N:M con Patrocinador, a través de la entidad TorneoPatrocinador
-    // porque la tabla intermedia tiene campos propios (fechas)
+    // La entidad intermedia guarda también las fechas de cada patrocinio.
     @ToString.Exclude
     @OneToMany(mappedBy = "torneo")
     private List<TorneoPatrocinador> patrocinios = new ArrayList<>();
 
+    // Mantiene sincronizados los dos lados de la relación con Sede.
     public void addSede(Sede sede) {
         sedes.add(sede);
         sede.getTorneos().add(this);
     }
 
+    // Asigna el torneo al partido y lo añade a la colección del torneo.
     public void addPartido(Partido partido) {
         partido.setTorneo(this);
         partidos.add(partido);

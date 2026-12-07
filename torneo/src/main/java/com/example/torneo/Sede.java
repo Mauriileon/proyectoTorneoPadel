@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+// Entidad que representa el recinto y agrupa sus pistas.
 @Entity
 @Getter
 @Setter
@@ -29,16 +30,17 @@ public class Sede {
     private Integer aforo;
     private LocalDate fechaInauguracion;
 
-    // 1:N con Pista (mappedBy = campo "sede" de Pista)
+    // Pista es el lado propietario de esta relación y guarda sede_id.
     @ToString.Exclude
     @OneToMany(mappedBy = "sede")
     private List<Pista> pistas = new ArrayList<>();
 
-    // N:M con Torneo (el lado propietario es Torneo)
+    // Relación inversa: Torneo define la tabla intermedia con las sedes.
     @ToString.Exclude
     @ManyToMany(mappedBy = "sedes")
     private List<Torneo> torneos = new ArrayList<>();
 
+    // Asigna la sede al objeto pista y añade la pista a la colección.
     public void addPista(Pista pista) {
         pista.setSede(this);
         pistas.add(pista);
